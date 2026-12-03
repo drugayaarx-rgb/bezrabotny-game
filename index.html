@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>БЕЗРАБОТНЫЙ: ХРОНИКИ КАПИТАНА — АЛИМЕНТЫ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -14,28 +14,28 @@
             --ink-charcoal: #181818;
             --punk-red: #D92B2B;
             --masking-tape: #E6C229;
-            --olive-stamp: #3B5228;
+            --forest-green: #1F7A4C;
         }
 
-        * {
+        /* Строгий сброс отступов и запрет горизонтального переполнения на любых экранах */
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
             -webkit-user-select: none;
         }
 
-        body {
+        html, body {
             margin: 0;
             padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            min-height: 100dvh;
             background-color: #111111;
             color: var(--ink-charcoal);
             font-family: 'Courier Prime', monospace;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
             background-size: 16px 16px;
         }
 
@@ -48,60 +48,77 @@
             font-family: 'Courier Prime', monospace;
         }
 
-        /* Мобильный контейнер панк-зина */
+        /* Адаптивный контейнер приложения: 100% на телефоне без обрезки краёв, 500px по центру на ПК */
         .app-shell {
             width: 100%;
-            max-width: 440px;
-            height: 100dvh;
-            max-height: 900px;
+            max-width: 500px;
+            min-height: 100dvh;
+            margin: 0 auto;
             background-color: var(--paper-bg);
             color: var(--ink-charcoal);
             position: relative;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom, 16px);
             background-image:
                 radial-gradient(rgba(24, 24, 24, 0.075) 1px, transparent 0),
                 linear-gradient(180deg, rgba(217, 43, 43, 0.05) 0%, transparent 25%, rgba(230, 194, 41, 0.08) 100%);
             background-size: 10px 10px, 100% 100%;
         }
 
-        @media (min-width: 460px) {
+        @media (min-width: 520px) {
             .app-shell {
-                height: 95vh;
-                border: 3px solid var(--ink-charcoal);
-                box-shadow: 0 24px 65px rgba(0, 0, 0, 0.92), 8px 8px 0px var(--punk-red);
+                border-left: 3px solid var(--ink-charcoal);
+                border-right: 3px solid var(--ink-charcoal);
+                box-shadow: 0 24px 65px rgba(0, 0, 0, 0.92), 8px 0 0px var(--punk-red);
             }
         }
 
-        /* Вырезки из самиздата */
+        /* Вырезки панк-самиздата */
         .zine-box {
+            width: 100%;
             background-color: var(--paper-card);
             border: 3px solid var(--ink-charcoal);
-            box-shadow: 4px 4px 0px var(--ink-charcoal);
+            box-shadow: 3px 3px 0px var(--ink-charcoal);
             position: relative;
         }
 
         .zine-box-red {
+            width: 100%;
             background-color: var(--paper-card);
             border: 3px solid var(--ink-charcoal);
-            box-shadow: 4px 4px 0px var(--punk-red);
+            box-shadow: 3px 3px 0px var(--punk-red);
             position: relative;
         }
 
-        /* Рваный край заголовка */
-        .torn-header {
+        /* Адаптивная плашка заголовка БЕЗРАБОТНЫЙ (никогда не обрезается на узких экранах) */
+        .title-cutout {
+            width: 100%;
+            padding: 14px 10px;
+            background-color: var(--ink-charcoal);
+            color: var(--paper-bg);
             clip-path: polygon(
                 0% 3%, 8% 0%, 19% 4%, 33% 0%, 47% 3%, 62% 0%, 76% 4%, 89% 0%, 97% 3%, 100% 0%,
                 100% 97%, 91% 100%, 78% 96%, 64% 100%, 49% 97%, 35% 100%, 21% 96%, 10% 100%, 2% 97%, 0% 100%
             );
         }
 
+        .hero-word-fit {
+            font-size: clamp(1.55rem, 7.5vw, 2.4rem);
+            line-height: 1.05;
+            letter-spacing: 0.03em;
+            max-width: 100%;
+            word-break: break-word;
+            text-align: center;
+            margin: 0;
+        }
+
         /* Полоска малярного скотча */
         .tape-strip {
             position: absolute;
-            width: 54px;
-            height: 14px;
+            width: 48px;
+            height: 13px;
             background-color: rgba(230, 194, 41, 0.92);
             border: 1px solid rgba(24, 24, 24, 0.45);
             box-shadow: 1px 1px 0px rgba(24, 24, 24, 0.25);
@@ -112,9 +129,10 @@
         /* Тактильные панк-кнопки */
         .punk-btn {
             border: 3px solid var(--ink-charcoal);
-            box-shadow: 4px 4px 0px var(--ink-charcoal);
+            box-shadow: 3px 3px 0px var(--ink-charcoal);
             transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
             cursor: pointer;
+            max-width: 100%;
         }
         .punk-btn:active:not(:disabled) {
             transform: translate(2px, 2px);
@@ -138,12 +156,13 @@
         .selectable-url {
             user-select: text;
             -webkit-user-select: text;
+            word-break: break-all;
         }
 
         @keyframes zineShake {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(-4px, 2px) rotate(-0.8deg); }
-            50% { transform: translate(4px, -2px) rotate(0.8deg); }
+            25% { transform: translate(-3px, 2px) rotate(-0.6deg); }
+            50% { transform: translate(3px, -2px) rotate(0.6deg); }
             75% { transform: translate(-2px, -2px) rotate(-0.3deg); }
         }
         .shake-fx {
@@ -159,7 +178,7 @@
         }
 
         @keyframes cardPop {
-            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .outcome-pop {
@@ -167,84 +186,83 @@
         }
 
         @keyframes bubbleFloat {
-            0%, 100% { transform: translateY(0px) rotate(-0.7deg); }
-            50% { transform: translateY(-3px) rotate(0.8deg); }
+            0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+            50% { transform: translateY(-3px) rotate(0.6deg); }
         }
         .float-card {
             animation: bubbleFloat 2.3s ease-in-out infinite;
         }
 
         @keyframes ctaGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 43, 43, 0.65), 4px 4px 0px var(--ink-charcoal); }
-            50% { box-shadow: 0 0 18px 4px rgba(217, 43, 43, 0.35), 4px 4px 0px var(--ink-charcoal); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 43, 43, 0.65), 3px 3px 0px var(--ink-charcoal); }
+            50% { box-shadow: 0 0 16px 4px rgba(217, 43, 43, 0.35), 3px 3px 0px var(--ink-charcoal); }
         }
         .cta-pulse {
             animation: ctaGlow 1.8s infinite;
         }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body>
 
-<!-- ФОНОВЫЙ MP3-ТРЕК ИГРЫ (положите music.mp3 в одну папку с index.html) -->
+<!-- ФОНОВЫЙ MP3-ТРЕК ИГРЫ -->
 <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 
 <div id="app-shell" class="app-shell">
-    <!-- ВЕРХНИЙ HUD И УПРАВЛЕНИЕ ЗВУКОМ -->
-    <header class="px-3 py-2 bg-[#181818] text-[#F4F1EA] border-b-[3px] border-[#D92B2B] shrink-0 z-30 space-y-1.5">
-        <div class="flex items-center justify-between gap-1.5">
-            <!-- Лейбл группы + ранг КАПИТАН -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-2 py-0.5 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs uppercase -rotate-2 border border-[#F4F1EA]">
+    <!-- АДАПТИВНАЯ ВЕРХНЯЯ ПАНЕЛЬ HUD (БЕЗ ОБРЕЗКИ НА 360px) -->
+    <header class="w-full px-3 py-2 bg-[#181818] text-[#F4F1EA] border-b-[3px] border-[#D92B2B] shrink-0 z-30">
+        <!-- Верхняя строка статуса с flex-wrap -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 w-full mb-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs uppercase border border-[#F4F1EA]">
                     АЛИМЕНТЫ
                 </span>
-                <span id="hud-rank" class="px-1.5 py-0.5 bg-[#242424] border border-[#E6C229] text-[#E6C229] font-mono-zine text-[10px] font-bold uppercase">
+                <span id="hud-rank" class="px-1.5 py-0.5 bg-[#242424] border border-[#E6C229] text-[#E6C229] font-mono-zine text-[10px] font-bold uppercase whitespace-nowrap">
                     ⚓ КАПИТАН: УР. 1
                 </span>
             </div>
 
-            <!-- Карман (старт: 72 ₽) -->
-            <div class="bg-[#242424] border border-[#F4F1EA]/40 px-2 py-0.5 flex items-center gap-1">
-                <span class="text-[10px] font-bold text-gray-300 uppercase">Карман:</span>
-                <span id="hud-cash" class="font-mono-zine text-xs font-bold text-[#E6C229]">72 ₽</span>
-            </div>
+            <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+                <!-- Карман (старт: 72 ₽) -->
+                <div class="bg-[#242424] border border-[#F4F1EA]/40 px-2 py-0.5 flex items-center gap-1 whitespace-nowrap">
+                    <span class="text-[10px] font-bold text-gray-300 uppercase">КАРМАН:</span>
+                    <span id="hud-cash" class="font-mono-zine text-xs font-bold text-[#E6C229]">72 ₽</span>
+                </div>
 
-            <!-- Переключатель фонового MP3-трека (music.mp3) -->
-            <button id="audio-btn" type="button" onclick="musicPlayer.toggle()" class="px-2 py-1 bg-[#242424] text-[#F4F1EA] border border-[#F4F1EA] font-mono-zine text-[10px] font-bold uppercase shrink-0 active:translate-y-0.5">
-                🔇 ТРЕК: ВЫКЛ
-            </button>
+                <!-- Переключатель фонового MP3-трека -->
+                <button id="audio-btn" type="button" onclick="musicPlayer.toggle()" class="px-2 py-0.5 bg-[#242424] text-[#F4F1EA] border border-[#F4F1EA] font-mono-zine text-[10px] font-bold uppercase whitespace-nowrap active:translate-y-0.5">
+                    🔇 ТРЕК: ВЫКЛ
+                </button>
+            </div>
         </div>
 
-        <!-- Шкала «УГАР И СВОБОДА» + кнопка сбивки ТУ-ДУ-ДУ -->
-        <div class="flex items-center gap-2">
-            <div class="flex-1 bg-[#242424] border border-[#F4F1EA]/30 px-2 py-1 flex items-center gap-2">
+        <!-- Нижняя строка HUD: шкала УГАР И СВОБОДА + кнопка сбивки -->
+        <div class="flex flex-wrap items-center gap-1.5 w-full">
+            <div class="flex-1 min-w-[190px] bg-[#242424] border border-[#F4F1EA]/30 px-2 py-1 flex items-center gap-1.5">
                 <span class="text-[10px] font-display font-bold text-[#F4F1EA] uppercase whitespace-nowrap">УГАР И СВОБОДА:</span>
-                <div class="flex-1 h-2 bg-[#111111] border border-[#F4F1EA]/30 overflow-hidden">
+                <div class="flex-1 min-w-[36px] h-2 bg-[#111111] border border-[#F4F1EA]/30 overflow-hidden">
                     <div id="hud-ugar-fill" class="h-full bg-[#E6C229] transition-all duration-300" style="width: 50%"></div>
                 </div>
-                <span id="hud-ugar-num" class="font-mono-zine text-[10px] font-bold text-[#E6C229]">50%</span>
+                <span id="hud-ugar-num" class="font-mono-zine text-[10px] font-bold text-[#E6C229] whitespace-nowrap">50%</span>
             </div>
 
-            <button type="button" onclick="sfxEngine.playDrumFill(); triggerShake();" class="px-2 py-1 bg-[#D92B2B] text-[#F4F1EA] border border-[#F4F1EA] font-mono-zine text-[10px] font-bold uppercase shrink-0 active:translate-y-0.5">
+            <button type="button" onclick="sfxEngine.playDrumFill(); triggerShake();" class="px-2 py-1 bg-[#D92B2B] text-[#F4F1EA] border border-[#F4F1EA] font-mono-zine text-[10px] font-bold uppercase whitespace-nowrap active:translate-y-0.5">
                 🥁 ТУ-ДУ-ДУ
             </button>
         </div>
     </header>
 
-    <!-- ОСНОВНАЯ ОБЛАСТЬ ЭКРАНОВ -->
-    <main id="stage-root" class="flex-1 overflow-y-auto no-scrollbar p-3.5 flex flex-col relative z-10">
+    <!-- ОСНОВНАЯ ОБЛАСТЬ ЭКРАНОВ (РАСТЯГИВАЕТСЯ ПО ВЫСОТЕ ОКНА) -->
+    <main id="stage-root" class="w-full flex-1 p-3 sm:p-4 flex flex-col justify-between relative z-10">
         <!-- Динамический рендер -->
     </main>
 
     <!-- ЭКРАН-СООБЩЕНИЕ ПОСЛЕ ЭТАПА (БЕЗ АВТОПЕРЕХОДА И БЕЗ ТАЙМЕРА ЗАДЕРЖКИ) -->
-    <div id="stage-result-overlay" class="hidden absolute inset-0 bg-[#181818]/85 backdrop-blur-[2px] z-40 p-4 flex flex-col justify-center items-center">
+    <div id="stage-result-overlay" class="hidden fixed inset-0 bg-[#181818]/85 backdrop-blur-[2px] z-40 p-3 sm:p-4 flex flex-col justify-center items-center overflow-y-auto">
         <!-- Заполняется функцией showStageOutcome() -->
     </div>
 
     <!-- Всплывающее уведомление -->
-    <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-[#E6C229] text-[#181818] border-[3px] border-[#181818] font-display font-bold text-xs uppercase px-4 py-1.5 shadow-[4px_4px_0px_#D92B2B] opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+    <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[92vw] text-center bg-[#E6C229] text-[#181818] border-[3px] border-[#181818] font-display font-bold text-xs uppercase px-3.5 py-1.5 shadow-[4px_4px_0px_#D92B2B] opacity-0 pointer-events-none transition-opacity duration-200 z-50">
         Готово!
     </div>
 </div>
@@ -263,7 +281,6 @@ class BackgroundMusicController {
         this.normalVolume = 0.65;
         this.duckedVolume = 0.25;
         this.isPlaying = false;
-        this.hasMissingFileWarningShown = false;
 
         if (this.audio) {
             this.audio.volume = this.normalVolume;
@@ -294,10 +311,6 @@ class BackgroundMusicController {
                 .catch(() => {
                     this.isPlaying = false;
                     this.updateButtonUI();
-                    if (!this.hasMissingFileWarningShown) {
-                        this.hasMissingFileWarningShown = true;
-                        showToast('Положите music.mp3 рядом с index.html для фонового трека');
-                    }
                 });
         }
     }
@@ -340,7 +353,7 @@ class BackgroundMusicController {
 
 /**
  * ============================================================================
- * 2. WEB AUDIO API: ТОЛЬКО ЗВУКОВЫЕ ЭФФЕКТЫ, СБИВКА И АККОРДЫ ГРИФА В ЭТАПЕ 4
+ * 2. WEB AUDIO API: ЗВУКОВЫЕ ЭФФЕКТЫ, СБИВКА И АККОРДЫ ГРИФА В ЭТАПЕ 4
  * ============================================================================
  */
 class PunkSFXEngine {
@@ -370,13 +383,11 @@ class PunkSFXEngine {
         return curve;
     }
 
-    // Гитарный аккорд под перегрузом для Stage 4 (Dm, Am, E, Am)
     playGuitarChord(rootFreq, duration = 0.55, volume = 0.11) {
         try {
             this.ensureContext();
             const now = this.ctx.currentTime;
 
-            // Плотный бас
             const bass = this.ctx.createOscillator();
             const bassGain = this.ctx.createGain();
             bass.type = 'sawtooth';
@@ -392,7 +403,6 @@ class PunkSFXEngine {
             bass.start(now);
             bass.stop(now + duration + 0.02);
 
-            // Перегруженная электрогитара
             [1, 1.498, 2].forEach(mult => {
                 const osc = this.ctx.createOscillator();
                 const shaper = this.ctx.createWaveShaper();
@@ -418,7 +428,6 @@ class PunkSFXEngine {
         } catch (e) {}
     }
 
-    // Барабанная сбивка ТУ-ДУ-ДУ!
     playDrumFill() {
         try {
             this.ensureContext();
@@ -438,7 +447,6 @@ class PunkSFXEngine {
                 osc.stop(t + 0.08);
             });
 
-            // Тарелка крэш
             const crashStart = now + 0.31;
             const len = this.ctx.sampleRate * 0.36;
             const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
@@ -570,9 +578,6 @@ function hideStageOutcome() {
     }
 }
 
-/**
- * Показывает карточку итога этапа с мгновенно активной кнопкой перехода (без автоперехода и без задержки).
- */
 function showStageOutcome({
     emoji,
     badgeLabel,
@@ -611,7 +616,7 @@ function showStageOutcome({
     overlay.classList.remove('hidden');
 
     overlay.innerHTML = `
-        <div class="zine-box-red w-full max-w-[400px] p-5 bg-[#FAF8F3] text-[#181818] outcome-pop relative">
+        <div class="zine-box-red w-full max-w-[440px] p-4 sm:p-5 bg-[#FAF8F3] text-[#181818] outcome-pop relative my-auto">
             <div class="tape-strip -top-2 left-4 -rotate-3"></div>
             <div class="tape-strip -top-2 right-4 rotate-3"></div>
 
@@ -619,16 +624,16 @@ function showStageOutcome({
                 <span class="inline-block px-2.5 py-0.5 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs uppercase mb-2 border-2 border-[#181818]">
                     ${badgeLabel}
                 </span>
-                <div class="text-5xl my-1">${emoji}</div>
-                <h3 class="font-display font-bold text-2xl text-[#181818] uppercase leading-tight mt-1">
+                <div class="text-4xl sm:text-5xl my-1">${emoji}</div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-[#181818] uppercase leading-tight mt-1">
                     ${title}
                 </h3>
 
-                <p class="text-xs text-[#181818] leading-relaxed mt-2.5">
+                <p class="text-xs text-[#181818] leading-relaxed mt-2">
                     ${message}
                 </p>
 
-                <div class="mt-3 py-2 px-3 bg-[#181818] text-[#E6C229] border-2 border-[#181818] font-mono-zine text-xs font-bold">
+                <div class="mt-3 py-2 px-2.5 bg-[#181818] text-[#E6C229] border-2 border-[#181818] font-mono-zine text-[11px] sm:text-xs font-bold">
                     ${statDeltaText}
                 </div>
 
@@ -656,14 +661,13 @@ function startNewRun() {
     hideStageOutcome();
     gameState.stage = 'stage1';
     gameState.endingType = 'captain';
-    gameState.cash = 72; // Стартовый капитал ровно 72 ₽
-    gameState.ugar = 50; // Старт 50%
+    gameState.cash = 72;
+    gameState.ugar = 50;
     gameState.captainRank = 1;
     gameState.badges = [];
     gameState.escapedOffice = false;
     gameState.recoveredFromWhine = false;
 
-    // Разблокируем Web Audio SFX и запускаем фоновый music.mp3 по первому клику
     sfxEngine.ensureContext();
     musicPlayer.setDucked(false);
     musicPlayer.play();
@@ -676,7 +680,7 @@ function startNewRun() {
 
 /**
  * ============================================================================
- * 4. РЕНДЕР ВСЕХ ЭТАПОВ И РАЗВИЛОК (БЕЗ ТАЙМЕРОВ НА ЗАДАНИЯ)
+ * 4. РЕНДЕР ВСЕХ ЭТАПОВ И РАЗВИЛОК
  * ============================================================================
  */
 function renderStage() {
@@ -684,7 +688,7 @@ function renderStage() {
     musicPlayer.setDucked(gameState.stage === 'stage4');
 
     const root = document.getElementById('stage-root');
-    root.scrollTop = 0;
+    window.scrollTo(0, 0);
 
     switch (gameState.stage) {
         case 'start':
@@ -721,33 +725,34 @@ function renderStage() {
     }
 }
 
-// --- ЭКРАН 0: СТАРТОВЫЙ ЭКРАН САМИЗДАТА ---
+// --- ЭКРАН 0: ПОЛНОСТЬЮ АДАПТИВНЫЙ СТАРТОВЫЙ ЭКРАН САМИЗДАТА ---
 function renderStartScreen() {
     return `
-    <div class="flex-1 flex flex-col justify-between py-1 stage-enter">
-        <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818] -rotate-1">
+    <div class="w-full flex-1 flex flex-col justify-between gap-3 py-1 stage-enter">
+        <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+            <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818]">
                 САМИЗДАТ • ПАНК-ЗИН №1
             </span>
-            <span class="font-mono-zine text-[11px] font-bold text-[#181818]">
+            <span class="font-mono-zine text-[11px] font-bold text-[#181818] whitespace-nowrap">
                 КАССЕТА C-60
             </span>
         </div>
 
-        <div class="zine-box-red p-4 my-auto relative">
-            <div class="tape-strip -top-2 left-5 -rotate-3"></div>
-            <div class="tape-strip -top-2 right-5 rotate-3"></div>
+        <div class="zine-box-red p-3.5 sm:p-4 my-auto relative">
+            <div class="tape-strip -top-2 left-4 -rotate-3"></div>
+            <div class="tape-strip -top-2 right-4 rotate-3"></div>
 
-            <div class="text-center">
-                <div class="inline-block px-3 py-1 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-sm uppercase tracking-widest mb-2 border-2 border-[#181818]">
+            <div class="text-center w-full">
+                <div class="inline-block max-w-full px-2.5 py-1 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5 border-2 border-[#181818]">
                     ГРУППА «АЛИМЕНТЫ» ПРЕДСТАВЛЯЕТ
                 </div>
 
-                <div class="torn-header bg-[#181818] text-[#F4F1EA] py-4 px-3 my-2 -rotate-1">
-                    <h1 class="font-display font-bold text-4xl leading-none text-[#E6C229] uppercase tracking-wide">
+                <!-- Адаптивная плашка заголовка: слово БЕЗРАБОТНЫЙ помещается целиком на любой ширине экрана -->
+                <div class="title-cutout my-2">
+                    <h1 class="hero-word-fit font-display font-bold text-[#E6C229] uppercase">
                         БЕЗРАБОТНЫЙ
                     </h1>
-                    <div class="font-display font-bold text-xl text-[#F4F1EA] uppercase tracking-wider mt-1">
+                    <div class="font-display font-bold text-base sm:text-xl text-[#F4F1EA] uppercase tracking-wider mt-1">
                         ХРОНИКИ КАПИТАНА
                     </div>
                 </div>
@@ -763,7 +768,7 @@ function renderStartScreen() {
             </div>
         </div>
 
-        <button type="button" onclick="startNewRun()" class="punk-btn w-full py-4 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-xl uppercase tracking-wider">
+        <button type="button" onclick="startNewRun()" class="punk-btn w-full py-3.5 sm:py-4 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-lg sm:text-xl uppercase tracking-wider">
             НАЧАТЬ ИГРУ →
         </button>
     </div>
@@ -776,16 +781,16 @@ let s1Resolved = false;
 
 function renderStage1() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-3 stage-enter">
+        <div class="w-full space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818]">ЭТАП 1 • УТРО БЕЗ БУДИЛЬНИКА</span>
                 <span class="font-mono-zine text-xs font-bold text-[#181818]">11:45</span>
             </div>
 
-            <div class="zine-box p-3.5 mb-3">
+            <div class="zine-box p-3">
                 <div class="tape-strip -top-2 right-4 rotate-2"></div>
-                <h2 class="font-display font-bold text-xl uppercase text-[#D92B2B] mb-1">
+                <h2 class="font-display font-bold text-lg sm:text-xl uppercase text-[#D92B2B] mb-1">
                     УТРО БЕЗ БУДИЛЬНИКА
                 </h2>
                 <p class="text-xs text-[#181818] leading-relaxed">
@@ -793,15 +798,15 @@ function renderStage1() {
                 </p>
             </div>
 
-            <!-- Действие А: Разбить будильник за 8 тапов (без таймера) -->
-            <div class="zine-box-red p-3.5 text-center mb-3">
+            <!-- Действие А: Разбить будильник за 8 тапов -->
+            <div class="zine-box-red p-3 text-center">
                 <div class="font-display font-bold text-sm uppercase text-[#181818] mb-1.5">
                     РАЗНЕСТИ БУДИЛЬНИК (<span id="s1-count" class="text-[#D92B2B]">0</span> / 8)
                 </div>
-                <div class="w-full h-3.5 bg-[#181818] border-2 border-[#181818] mb-3 overflow-hidden">
+                <div class="w-full h-3.5 bg-[#181818] border-2 border-[#181818] mb-2.5 overflow-hidden">
                     <div id="s1-bar" class="h-full bg-[#E6C229] transition-all duration-75" style="width: 0%"></div>
                 </div>
-                <button type="button" onclick="tapAlarmSmasher()" class="punk-btn w-full py-4 bg-[#E6C229] active:bg-[#D92B2B] active:text-[#F4F1EA] text-[#181818] font-display font-bold text-lg uppercase flex flex-col items-center justify-center gap-1">
+                <button type="button" onclick="tapAlarmSmasher()" class="punk-btn w-full py-3.5 bg-[#E6C229] active:bg-[#D92B2B] active:text-[#F4F1EA] text-[#181818] font-display font-bold text-base sm:text-lg uppercase flex flex-col items-center justify-center gap-1">
                     <span class="text-3xl" id="alarm-emoji">⏰</span>
                     <span>ВРЕЗАТЬ ПО БУДИЛЬНИКУ!</span>
                 </button>
@@ -810,7 +815,7 @@ function renderStage1() {
 
         <!-- Развилка 1: Слайдер «ПОНЫТЬ В ЧАТ →» -->
         <div class="zine-box p-3 bg-[#FAF8F3]">
-            <div class="flex justify-between items-center text-[11px] font-display uppercase mb-1.5 font-bold">
+            <div class="flex flex-wrap justify-between items-center gap-1 text-[11px] font-display uppercase mb-1.5 font-bold">
                 <span class="text-gray-600">Развилка сюжета:</span>
                 <span class="text-[#D92B2B]">Тяни до конца → ПОНЫТЬ В ЧАТ →</span>
             </div>
@@ -895,16 +900,16 @@ const WHINE_FEED_ITEMS = [
 
 function renderBranch1Whine() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-3 stage-enter">
+        <div class="w-full space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="px-2 py-0.5 bg-[#181818] text-[#E6C229] font-display font-bold text-xs uppercase border-2 border-[#D92B2B]">РАЗВИЛКА 1 • БОЛОТО САМОЖАЛОСТИ</span>
                 <span class="font-mono-zine text-xs font-bold text-[#D92B2B]">СРЫВ</span>
             </div>
 
-            <div class="zine-box-red p-3 mb-2.5">
+            <div class="zine-box-red p-3">
                 <div class="tape-strip -top-2 left-4 -rotate-2"></div>
-                <h2 class="font-display font-bold text-xl uppercase text-[#D92B2B] mb-1">
+                <h2 class="font-display font-bold text-lg sm:text-xl uppercase text-[#D92B2B] mb-1">
                     БОЛОТО САМОЖАЛОСТИ
                 </h2>
                 <p class="text-xs text-[#181818] leading-snug">
@@ -912,15 +917,14 @@ function renderBranch1Whine() {
                 </p>
             </div>
 
-            <!-- Окно мессенджера -->
-            <div class="zine-box p-2.5 bg-[#FAF8F3] mb-2.5">
-                <div class="flex justify-between items-center border-b-2 border-[#181818] pb-1 mb-2 text-[11px] font-bold">
+            <div class="zine-box p-2.5 bg-[#FAF8F3]">
+                <div class="flex flex-wrap justify-between items-center gap-1 border-b-2 border-[#181818] pb-1.5 mb-2 text-[11px] font-bold">
                     <span>💬 ОБЩИЙ ЧАТ (ЖАЛОБ: <span id="b1-msg-count" class="text-[#D92B2B]">1</span>)</span>
                     <button type="button" onclick="sendAnotherComplaint()" class="px-2 py-0.5 bg-[#181818] text-[#E6C229] font-display uppercase text-[10px] active:translate-y-0.5">
                         + ОТПРАВИТЬ ЖАЛОБУ
                     </button>
                 </div>
-                <div id="b1-chat-feed" class="space-y-1.5 text-[11px] max-h-[145px] overflow-y-auto no-scrollbar">
+                <div id="b1-chat-feed" class="space-y-1.5 text-[11px] max-h-[140px] overflow-y-auto">
                     <div class="p-1.5 bg-[#E6C229]/35 border border-[#181818]">
                         <span class="font-bold">ТЫ:</span> Денег нет, работы нет, перспектив ноль...
                     </div>
@@ -928,11 +932,10 @@ function renderBranch1Whine() {
             </div>
         </div>
 
-        <!-- Две чёткие развилки из Болота Саможалости -->
-        <div class="space-y-2">
-            <button type="button" onclick="recoverFromWhineBranch()" class="punk-btn w-full py-3.5 px-3 bg-[#E6C229] hover:bg-[#edd042] text-[#181818] font-display font-bold text-sm sm:text-base uppercase leading-tight">
+        <div class="w-full space-y-2">
+            <button type="button" onclick="recoverFromWhineBranch()" class="punk-btn w-full py-3 px-3 bg-[#E6C229] hover:bg-[#edd042] text-[#181818] font-display font-bold text-sm sm:text-base uppercase leading-tight">
                 🔌 ВЫДЕРНУТЬ РОУТЕР И ВСТАТЬ С ДИВАНА
-                <span class="block font-mono-zine text-[10px] font-normal mt-0.5">(-25% Угар и отметка в досье → возврат в Этап 2: Дискаунтер)</span>
+                <span class="block font-mono-zine text-[10px] font-normal mt-0.5">(-25% Угар → возврат в Этап 2: Дискаунтер)</span>
             </button>
 
             <button type="button" onclick="surrenderToWhineEnding()" class="punk-btn w-full py-3 px-3 bg-[#181818] text-[#F4F1EA] font-display font-bold text-sm uppercase leading-tight">
@@ -1006,23 +1009,23 @@ function surrenderToWhineEnding() {
     });
 }
 
-// --- ЭТАП 2: ДИСКАУНТЕР: БИТВА ЗА КАРТОШКУ (БЕЗ ТАЙМЕРА И БЕЗ ДВИЖЕНИЯ ДО ПЕРВОГО ТАПА) ---
+// --- ЭТАП 2: ДИСКАУНТЕР: БИТВА ЗА КАРТОШКУ ---
 let tugBalance = 50;
 let s2Started = false;
 let s2Resolved = false;
 
 function renderStage2() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-3 stage-enter">
+        <div class="w-full space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="px-2 py-0.5 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs uppercase border-2 border-[#181818]">ЭТАП 2 • ДИСКАУНТЕР</span>
                 <span class="font-mono-zine text-xs font-bold text-[#181818]" id="s2-status">БЕЗ ТАЙМЕРА</span>
             </div>
 
-            <div class="zine-box p-3.5 mb-3">
+            <div class="zine-box p-3">
                 <div class="tape-strip -top-2 left-4 -rotate-2"></div>
-                <h2 class="font-display font-bold text-xl uppercase text-[#181818] mb-1">
+                <h2 class="font-display font-bold text-lg sm:text-xl uppercase text-[#181818] mb-1">
                     БИТВА ЗА КАРТОШКУ
                 </h2>
                 <p class="text-xs text-[#181818] leading-relaxed">
@@ -1033,27 +1036,26 @@ function renderStage2() {
                 </p>
             </div>
 
-            <!-- Шкала перетягивания (не двигается до первого клика) -->
-            <div class="zine-box-red p-3.5">
-                <div class="flex justify-between text-xs font-display uppercase mb-1.5 font-bold">
+            <div class="zine-box-red p-3">
+                <div class="flex flex-wrap justify-between gap-1 text-xs font-display uppercase mb-1.5 font-bold">
                     <span class="text-[#D92B2B]">👵 Тележка (0%)</span>
-                    <span class="text-[#3B5228]">🥔 КАРТОШКА (100%)</span>
+                    <span class="text-[#1F7A4C]">🥔 КАРТОШКА (100%)</span>
                 </div>
 
                 <div class="w-full h-7 bg-[#D92B2B] border-[3px] border-[#181818] relative overflow-hidden mb-3">
                     <div id="s2-tug-bar" class="h-full bg-[#E6C229] transition-all duration-75 border-r-2 border-[#181818]" style="width: 50%"></div>
-                    <div id="s2-bar-label" class="absolute inset-0 flex items-center justify-center font-mono-zine text-[11px] font-bold text-[#181818]">
+                    <div id="s2-bar-label" class="absolute inset-0 flex items-center justify-center font-mono-zine text-[10px] sm:text-[11px] font-bold text-[#181818] px-1 text-center">
                         50% • НАЖМИ, ЧТОБЫ НАЧАТЬ!
                     </div>
                 </div>
 
-                <button type="button" onclick="tapPotatoTug()" class="punk-btn w-full py-5 bg-[#E6C229] active:bg-[#D92B2B] active:text-[#F4F1EA] text-[#181818] font-display font-bold text-xl uppercase tracking-wide">
+                <button type="button" onclick="tapPotatoTug()" class="punk-btn w-full py-4 sm:py-5 bg-[#E6C229] active:bg-[#D92B2B] active:text-[#F4F1EA] text-[#181818] font-display font-bold text-lg sm:text-xl uppercase tracking-wide">
                     💪 ТЯНУТЬ МЕШОК!
                 </button>
             </div>
         </div>
 
-        <div class="bg-[#181818] text-[#F4F1EA] border-l-4 border-[#E6C229] p-2.5 text-[11px] font-mono-zine">
+        <div class="w-full bg-[#181818] text-[#F4F1EA] border-l-4 border-[#E6C229] p-2.5 text-[11px] font-mono-zine">
             💰 В кармане: <span class="text-[#E6C229] font-bold">${gameState.cash} ₽</span>. Победа спишет <span class="font-bold">45 ₽</span> на кассе (останется 27 ₽).
         </div>
     </div>
@@ -1147,10 +1149,10 @@ let s3Hits = 0;
 let s3Resolved = false;
 
 const METRO_BUBBLES = [
-    { text: 'ДИДРО ПРОТИВ ДЕНЕГ', isOffice: false },
-    { text: 'СВОБОДА ДОРОЖЕ ЖЕТОНА', isOffice: false },
-    { text: 'ПЕШКОМ ПО ШПАЛАМ', isOffice: false },
-    { text: 'САМ СЕБЕ КАПИТАН', isOffice: false },
+    { text: 'ДИДРО ОДОБРЯЕТ', isOffice: false },
+    { text: 'СВОБОДА ОТ ВЕЩЕЙ', isOffice: false },
+    { text: 'ИДЕМ ПЕШКОМ', isOffice: false },
+    { text: 'КРИТИКА МЕРКАНТИЛИЗМА', isOffice: false },
     { text: 'ПОЙТИ В ОФИС', isOffice: true },
     { text: 'ВЗЯТЬ МИКРОЗАЙМ', isOffice: true },
     { text: 'СТАТЬ СТАЖЁРОМ 1С', isOffice: true }
@@ -1158,15 +1160,15 @@ const METRO_BUBBLES = [
 
 function renderStage3() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-2.5 stage-enter">
+        <div class="w-full space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818]">ЭТАП 3 • ТУРНИКЕТЫ МЕТРО</span>
-                <span class="font-mono-zine text-xs font-bold text-[#3B5228]">БЕЗ ТАЙМЕРА</span>
+                <span class="font-mono-zine text-xs font-bold text-[#1F7A4C]">БЕЗ ТАЙМЕРА</span>
             </div>
 
-            <div class="zine-box p-3 mb-2.5">
-                <div class="tape-strip -top-2 right-5 rotate-3"></div>
+            <div class="zine-box p-3">
+                <div class="tape-strip -top-2 right-4 rotate-3"></div>
                 <h2 class="font-display font-bold text-lg uppercase text-[#D92B2B] mb-1">
                     ТУРНИКЕТЫ МЕТРО
                 </h2>
@@ -1176,18 +1178,17 @@ function renderStage3() {
             </div>
         </div>
 
-        <!-- Арена карточек-мыслей (без таймера) -->
-        <div class="zine-box-red p-3 flex-1 flex flex-col justify-between my-1">
-            <div class="flex justify-between items-center text-xs font-display uppercase mb-2 font-bold">
+        <div class="zine-box-red p-3 flex-1 flex flex-col justify-between">
+            <div class="flex flex-wrap justify-between items-center gap-1 text-xs font-display uppercase mb-2 font-bold">
                 <span class="text-[#181818]">Собери 4 панк-аргумента:</span>
                 <span class="bg-[#181818] text-[#E6C229] px-2 py-0.5 font-mono-zine"><span id="s3-count">0</span> / 4</span>
             </div>
 
-            <div id="bubble-arena" class="flex-1 grid grid-cols-2 gap-2.5 content-center py-1">
+            <div id="bubble-arena" class="w-full flex-1 grid grid-cols-2 gap-2 content-center py-1">
                 <!-- Генерируется динамически -->
             </div>
 
-            <div class="text-[10px] font-mono-zine text-center text-[#D92B2B] font-bold mt-1">
+            <div class="text-[10px] font-mono-zine text-center text-[#D92B2B] font-bold mt-1.5">
                 ⚠️ Тёмные карточки про офис или займ уведут в Офисный капкан!
             </div>
         </div>
@@ -1218,7 +1219,7 @@ function spawnMetroWave() {
     arena.innerHTML = wave.map((b, idx) => `
         <button type="button" onclick="handleMetroBubble(${b.isOffice}, '${b.text}')"
             style="animation-delay: ${idx * 0.22}s"
-            class="float-card punk-btn p-2.5 text-center ${b.isOffice ? 'bg-[#181818] text-[#E6C229]' : 'bg-[#F4F1EA] text-[#181818]'} font-display font-bold text-xs uppercase leading-tight flex items-center justify-center min-h-[68px]">
+            class="float-card punk-btn w-full p-2 text-center ${b.isOffice ? 'bg-[#181818] text-[#E6C229]' : 'bg-[#F4F1EA] text-[#181818]'} font-display font-bold text-xs uppercase leading-tight flex items-center justify-center min-h-[64px] break-words">
             ${b.text}
         </button>
     `).join('');
@@ -1255,7 +1256,6 @@ function handleMetroBubble(isOffice, labelText) {
         }
         spawnMetroWave();
     } else {
-        // Триггер Развилки 2: «ОФИСНЫЙ КАПКАН»
         s3Resolved = true;
         sfxEngine.playSFX('fail');
         triggerShake();
@@ -1276,16 +1276,16 @@ function handleMetroBubble(isOffice, labelText) {
 // --- РАЗВИЛКА 2: «ОФИСНЫЙ КАПКАН» ---
 function renderBranch2Office() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-3 stage-enter">
+        <div class="w-full space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="px-2 py-0.5 bg-[#181818] text-[#E6C229] font-display font-bold text-xs uppercase border-2 border-[#D92B2B]">РАЗВИЛКА 2 • ОФИСНЫЙ КАПКАН</span>
                 <span class="font-mono-zine text-xs font-bold text-[#D92B2B]">ОПЕНСПЕЙС</span>
             </div>
 
-            <div class="zine-box-red p-3.5 mb-3">
+            <div class="zine-box-red p-3">
                 <div class="tape-strip -top-2 right-4 rotate-2"></div>
-                <h2 class="font-display font-bold text-xl uppercase text-[#D92B2B] mb-1">
+                <h2 class="font-display font-bold text-lg sm:text-xl uppercase text-[#D92B2B] mb-1">
                     ОФИСНЫЙ КАПКАН
                 </h2>
                 <p class="text-xs text-[#181818] leading-relaxed">
@@ -1297,14 +1297,13 @@ function renderBranch2Office() {
             </div>
         </div>
 
-        <!-- Две логические развилки из Офисного капкана -->
-        <div class="space-y-2.5">
-            <button type="button" onclick="escapeFromOfficeBranch()" class="punk-btn w-full py-4 px-3 bg-[#E6C229] hover:bg-[#edd042] text-[#181818] font-display font-bold text-sm sm:text-base uppercase leading-tight">
+        <div class="w-full space-y-2.5">
+            <button type="button" onclick="escapeFromOfficeBranch()" class="punk-btn w-full py-3.5 px-3 bg-[#E6C229] hover:bg-[#edd042] text-[#181818] font-display font-bold text-sm sm:text-base uppercase leading-tight">
                 🔥 РАСКИДАТЬ ОТЧЁТЫ И СБЕЖАТЬ НА ЭЛЕКТРИЧКУ
                 <span class="block font-mono-zine text-[10px] font-normal mt-1">(+20% Угар, +1 Капитан → возврат в Этап 4: Электричка)</span>
             </button>
 
-            <button type="button" onclick="signOfficeContractEnding()" class="punk-btn w-full py-3.5 px-3 bg-[#181818] text-[#F4F1EA] font-display font-bold text-sm uppercase leading-tight">
+            <button type="button" onclick="signOfficeContractEnding()" class="punk-btn w-full py-3 px-3 bg-[#181818] text-[#F4F1EA] font-display font-bold text-sm uppercase leading-tight">
                 📄 ПОДПИСАТЬ ДОГОВОР НА 1С И EXCEL
                 <span class="block font-mono-zine text-[10px] text-[#E6C229] font-normal mt-1">(Альтернативная концовка: «ОФИСНЫЙ ПЛАНКТОН»)</span>
             </button>
@@ -1351,7 +1350,7 @@ function signOfficeContractEnding() {
     });
 }
 
-// --- ЭТАП 4: ЭЛЕКТРИЧКА ИЗ ГОРОДА (ГИТАРНЫЙ ГРИФ БЕЗ ТАЙМЕРА + ПРИГЛУШЕНИЕ ФОНА) ---
+// --- ЭТАП 4: ЭЛЕКТРИЧКА ИЗ ГОРОДА ---
 const CHORD_SEQUENCE = ['Dm', 'Am', 'E', 'Am'];
 const CHORD_FREQS = {
     'Dm': 146.83,
@@ -1363,15 +1362,15 @@ let s4Resolved = false;
 
 function renderStage4() {
     return `
-    <div id="interactive-zone" class="flex-1 flex flex-col justify-between stage-enter">
-        <div>
-            <div class="flex items-center justify-between mb-2">
-                <span class="px-2 py-0.5 bg-[#3B5228] text-[#F4F1EA] font-display font-bold text-xs uppercase border-2 border-[#181818]">ЭТАП 4 • ЭЛЕКТРИЧКА ИЗ ГОРОДА</span>
+    <div id="interactive-zone" class="w-full flex-1 flex flex-col justify-between gap-2.5 stage-enter">
+        <div class="w-full space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 bg-[#1F7A4C] text-[#F4F1EA] font-display font-bold text-xs uppercase border-2 border-[#181818]">ЭТАП 4 • ЭЛЕКТРИЧКА ИЗ ГОРОДА</span>
                 <span class="font-mono-zine text-xs font-bold text-[#181818]">Аккорд: <span id="s4-prog">0</span> / 4</span>
             </div>
 
-            <div class="zine-box p-3 mb-2.5">
-                <div class="tape-strip -top-2 left-5 -rotate-2"></div>
+            <div class="zine-box p-3">
+                <div class="tape-strip -top-2 left-4 -rotate-2"></div>
                 <h2 class="font-display font-bold text-lg uppercase text-[#181818] mb-1">
                     ЭЛЕКТРИЧКА ИЗ ГОРОДА
                 </h2>
@@ -1381,23 +1380,22 @@ function renderStage4() {
             </div>
         </div>
 
-        <!-- Гриф из 4 крупных кнопок аккордов -->
-        <div class="zine-box-red p-3.5 my-auto">
-            <div class="text-center mb-2.5">
+        <div class="zine-box-red p-3 my-auto">
+            <div class="text-center mb-2">
                 <span class="text-[11px] font-display uppercase text-gray-600 font-bold">Жми подсвеченный аккорд на грифе:</span>
-                <div id="s4-target-label" class="font-display font-bold text-3xl text-[#D92B2B] mt-0.5">Dm</div>
+                <div id="s4-target-label" class="font-display font-bold text-2xl sm:text-3xl text-[#D92B2B] mt-0.5">Dm</div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
                 ${['Dm', 'Am', 'E', 'Am'].map((chord, idx) => `
                     <button type="button" id="chord-pad-${idx}" onclick="hitFretPad('${chord}', ${idx})"
-                        class="punk-btn py-5 bg-[#FAF8F3] text-[#181818] font-display font-bold text-2xl uppercase transition-all">
+                        class="punk-btn w-full py-4 sm:py-5 bg-[#FAF8F3] text-[#181818] font-display font-bold text-xl sm:text-2xl uppercase transition-all">
                         ${chord}
                     </button>
                 `).join('')}
             </div>
 
-            <button type="button" onclick="sfxEngine.playDrumFill(); triggerShake();" class="punk-btn w-full py-2.5 bg-[#181818] text-[#E6C229] font-display font-bold text-sm uppercase tracking-wider">
+            <button type="button" onclick="sfxEngine.playDrumFill(); triggerShake();" class="punk-btn w-full py-2.5 bg-[#181818] text-[#E6C229] font-display font-bold text-xs sm:text-sm uppercase tracking-wider">
                 🥁 ДОБАВИТЬ СБИВКУ (ТУ-ДУ-ДУ!)
             </button>
         </div>
@@ -1408,7 +1406,6 @@ function renderStage4() {
 function initStage4() {
     s4Step = 0;
     s4Resolved = false;
-    // Приглушаем фоновый music.mp3 до 0.25, чтобы аккорды на грифе звучали чётко
     musicPlayer.setDucked(true);
     highlightNextFret();
 }
@@ -1423,9 +1420,9 @@ function highlightNextFret() {
         if (!pad) continue;
         if (i === s4Step) {
             pad.classList.remove('bg-[#FAF8F3]', 'text-[#181818]');
-            pad.classList.add('bg-[#E6C229]', 'text-[#181818]', 'scale-[1.03]');
+            pad.classList.add('bg-[#E6C229]', 'text-[#181818]');
         } else {
-            pad.classList.remove('bg-[#E6C229]', 'scale-[1.03]');
+            pad.classList.remove('bg-[#E6C229]');
             pad.classList.add('bg-[#FAF8F3]', 'text-[#181818]');
         }
     }
@@ -1444,7 +1441,6 @@ function hitFretPad(chordName, padIdx) {
 
         if (s4Step >= CHORD_SEQUENCE.length) {
             s4Resolved = true;
-            // Возвращаем нормальную громкость music.mp3 (0.65)
             musicPlayer.setDucked(false);
             sfxEngine.playDrumFill();
             sfxEngine.playSFX('levelup');
@@ -1471,7 +1467,7 @@ function hitFretPad(chordName, padIdx) {
     }
 }
 
-// --- ЭКРАН ФИНАЛА: ВСЕ 3 КОНЦОВКИ + https://band.link/KHm14 + КОПИРОВАНИЕ / ШЕРИНГ + PNG-ПАСПОРТ ---
+// --- ЭКРАН ФИНАЛА ---
 function getEndingDetails() {
     if (gameState.endingType === 'whiner') {
         return {
@@ -1547,10 +1543,10 @@ function copyReleaseLink(silent = false) {
         if (copyBtn) {
             copyBtn.textContent = '✅ СКОПИРОВАНО!';
             copyBtn.classList.remove('bg-[#E6C229]', 'text-[#181818]');
-            copyBtn.classList.add('bg-[#3B5228]', 'text-[#F4F1EA]');
+            copyBtn.classList.add('bg-[#1F7A4C]', 'text-[#F4F1EA]');
             setTimeout(() => {
                 copyBtn.textContent = '📋 СКОПИРОВАТЬ ССЫЛКУ';
-                copyBtn.classList.remove('bg-[#3B5228]', 'text-[#F4F1EA]');
+                copyBtn.classList.remove('bg-[#1F7A4C]', 'text-[#F4F1EA]');
                 copyBtn.classList.add('bg-[#E6C229]', 'text-[#181818]');
             }, 2500);
         }
@@ -1576,10 +1572,10 @@ function shareOrOpenReleaseLink() {
 function renderFinale() {
     const info = getEndingDetails();
     return `
-    <div class="flex-1 flex flex-col justify-between space-y-2 pb-1 stage-enter">
+    <div class="w-full flex-1 flex flex-col justify-between gap-2.5 pb-2 stage-enter">
         <div class="zine-box p-2.5">
-            <div class="flex items-center justify-between mb-1">
-                <span class="px-2 py-0.5 bg-[#3B5228] text-[#F4F1EA] font-display font-bold text-xs uppercase border border-[#181818]">${info.badge}</span>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                <span class="px-2 py-0.5 bg-[#1F7A4C] text-[#F4F1EA] font-display font-bold text-xs uppercase border border-[#181818]">${info.badge}</span>
                 <span class="font-mono-zine text-[11px] font-bold text-[#D92B2B]">АЛИМЕНТЫ</span>
             </div>
             <p class="text-[11px] text-[#181818] leading-snug">
@@ -1587,22 +1583,20 @@ function renderFinale() {
             </p>
         </div>
 
-        <!-- Сгенерированный PNG Паспорт Гражданина -->
+        <!-- Адаптивный PNG Паспорт Гражданина -->
         <div class="zine-box-red p-1.5 bg-[#181818]">
-            <canvas id="passport-canvas" width="600" height="350" class="w-full h-auto border-2 border-[#F4F1EA] block bg-[#F4F1EA]"></canvas>
+            <canvas id="passport-canvas" width="600" height="350" class="w-full max-w-full h-auto border-2 border-[#F4F1EA] block bg-[#F4F1EA]"></canvas>
         </div>
 
-        <!-- ГЛАВНЫЙ CTA, БЛОК КОПИРОВАНИЯ/ШЕРИНГА ССЫЛКИ И ЭКСПОРТ -->
-        <div class="space-y-2 relative z-50">
+        <div class="w-full space-y-2 relative z-50">
             <a id="listen-cta"
                href="https://band.link/KHm14"
                target="_blank"
                rel="noopener noreferrer"
-               class="cta-pulse punk-btn w-full py-3.5 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-base uppercase tracking-wider text-center block">
+               class="cta-pulse punk-btn w-full py-3.5 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-sm sm:text-base uppercase tracking-wider text-center block">
                 🎧 СЛУШАТЬ ТРЕК «БЕЗРАБОТНЫЙ» — АЛИМЕНТЫ
             </a>
 
-            <!-- Блок с видимым URL, копированием и системным шерингом для мобильных WebView -->
             <div class="zine-box p-2 bg-[#FAF8F3] space-y-1.5">
                 <div class="selectable-url font-mono-zine text-[11px] font-bold text-[#181818] text-center bg-[#F4F1EA] border border-[#181818]/30 py-1 px-2">
                     https://band.link/KHm14
@@ -1611,22 +1605,22 @@ function renderFinale() {
                     <button id="copy-url-btn"
                             type="button"
                             onclick="copyReleaseLink(false)"
-                            class="punk-btn py-1.5 px-2 bg-[#E6C229] text-[#181818] font-display font-bold text-[11px] uppercase">
+                            class="punk-btn w-full py-2 px-1.5 bg-[#E6C229] text-[#181818] font-display font-bold text-[11px] uppercase">
                         📋 СКОПИРОВАТЬ ССЫЛКУ
                     </button>
                     <button type="button"
                             onclick="shareOrOpenReleaseLink()"
-                            class="punk-btn py-1.5 px-2 bg-[#181818] text-[#F4F1EA] font-display font-bold text-[11px] uppercase">
+                            class="punk-btn w-full py-2 px-1.5 bg-[#181818] text-[#F4F1EA] font-display font-bold text-[11px] uppercase">
                         📤 ОТКРЫТЬ / ПОДЕЛИТЬСЯ
                     </button>
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="downloadPassportPNG()" class="punk-btn py-2.5 px-2 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase">
+                <button type="button" onclick="downloadPassportPNG()" class="punk-btn w-full py-2.5 px-1.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase">
                     📥 СКАЧАТЬ ПАСПОРТ (PNG)
                 </button>
-                <button type="button" onclick="startNewRun()" class="punk-btn py-2.5 px-2 bg-[#FAF8F3] text-[#181818] font-display font-bold text-xs uppercase">
+                <button type="button" onclick="startNewRun()" class="punk-btn w-full py-2.5 px-1.5 bg-[#FAF8F3] text-[#181818] font-display font-bold text-xs uppercase">
                     🔄 ПРОЙТИ ЗАНОВО
                 </button>
             </div>
@@ -1648,11 +1642,9 @@ function renderPassportCanvas() {
     const ctx = canvas.getContext('2d');
     const info = getEndingDetails();
 
-    // Бумажный фон #F4F1EA
     ctx.fillStyle = '#F4F1EA';
     ctx.fillRect(0, 0, 600, 350);
 
-    // Красная шапка самиздата #D92B2B
     ctx.fillStyle = '#D92B2B';
     ctx.fillRect(14, 14, 572, 48);
 
@@ -1660,17 +1652,14 @@ function renderPassportCanvas() {
     ctx.font = 'bold 22px Oswald, Impact, sans-serif';
     ctx.fillText('ПАСПОРТ ГРАЖДАНИНА • АЛИМЕНТЫ — «БЕЗРАБОТНЫЙ»', 24, 46);
 
-    // Чернильная рамка #181818
     ctx.strokeStyle = '#181818';
     ctx.lineWidth = 4;
     ctx.strokeRect(14, 14, 572, 322);
 
-    // Титул финала и ранг
     ctx.fillStyle = '#181818';
     ctx.font = 'bold 24px Oswald, Impact, sans-serif';
     ctx.fillText(`ТИТУЛ: ${info.passportTitle} (УР. ${gameState.captainRank})`, 26, 96);
 
-    // Карточка 1: Остаток в кармане
     ctx.fillStyle = '#FAF8F3';
     ctx.fillRect(26, 114, 265, 78);
     ctx.strokeStyle = '#181818';
@@ -1684,7 +1673,6 @@ function renderPassportCanvas() {
     ctx.font = 'bold 28px "Courier Prime", monospace';
     ctx.fillText(`${gameState.cash} ₽`, 36, 175);
 
-    // Карточка 2: Угар и Свобода
     ctx.fillStyle = '#FAF8F3';
     ctx.fillRect(309, 114, 265, 78);
     ctx.strokeRect(309, 114, 265, 78);
@@ -1692,17 +1680,15 @@ function renderPassportCanvas() {
     ctx.fillStyle = '#4b5563';
     ctx.font = 'bold 12px "Courier Prime", monospace';
     ctx.fillText('УГАР И СВОБОДА', 319, 138);
-    ctx.fillStyle = gameState.ugar > 0 ? '#3B5228' : '#D92B2B';
+    ctx.fillStyle = gameState.ugar > 0 ? '#1F7A4C' : '#D92B2B';
     ctx.font = 'bold 28px "Courier Prime", monospace';
     ctx.fillText(`${gameState.ugar}%`, 319, 175);
 
-    // Трофеи пути
     ctx.fillStyle = '#181818';
     ctx.font = 'bold 13px "Courier Prime", monospace';
     const badgesText = gameState.badges.length > 0 ? gameState.badges.join(' • ') : 'Безработный и свободный';
     ctx.fillText(`ПУТЬ: ${badgesText}`, 26, 224);
 
-    // Красный штамп панк-зина
     ctx.save();
     ctx.translate(490, 282);
     ctx.rotate(-0.14);
@@ -1714,7 +1700,6 @@ function renderPassportCanvas() {
     ctx.fillText(info.stampText, -74, 5);
     ctx.restore();
 
-    // Плашка со ссылкой на релиз
     ctx.fillStyle = '#E6C229';
     ctx.fillRect(26, 272, 345, 32);
     ctx.strokeStyle = '#181818';
