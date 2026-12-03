@@ -17,7 +17,7 @@
             --forest-green: #1F7A4C;
         }
 
-        /* Строгий сброс отступов и запрет горизонтального переполнения на любых экранах */
+        /* Строгий сброс отступов и запрет горизонтальной прокрутки */
         *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -48,7 +48,7 @@
             font-family: 'Courier Prime', monospace;
         }
 
-        /* Адаптивный контейнер приложения: 100% на телефоне без обрезки краёв, 500px по центру на ПК */
+        /* Адаптивный контейнер: 100% ширины на смартфоне, 500px по центру на ПК */
         .app-shell {
             width: 100%;
             max-width: 500px;
@@ -92,7 +92,7 @@
             position: relative;
         }
 
-        /* Адаптивная плашка заголовка БЕЗРАБОТНЫЙ (никогда не обрезается на узких экранах) */
+        /* Адаптивная плашка заголовка БЕЗРАБОТНЫЙ */
         .title-cutout {
             width: 100%;
             padding: 14px 10px;
@@ -204,13 +204,9 @@
 </head>
 <body>
 
-<!-- ФОНОВЫЙ MP3-ТРЕК ИГРЫ -->
-<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
-
 <div id="app-shell" class="app-shell">
-    <!-- АДАПТИВНАЯ ВЕРХНЯЯ ПАНЕЛЬ HUD (БЕЗ ОБРЕЗКИ НА 360px) -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ HUD -->
     <header class="w-full px-3 py-2 bg-[#181818] text-[#F4F1EA] border-b-[3px] border-[#D92B2B] shrink-0 z-30">
-        <!-- Верхняя строка статуса с flex-wrap -->
         <div class="flex flex-wrap items-center justify-between gap-1.5 w-full mb-1.5">
             <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs uppercase border border-[#F4F1EA]">
@@ -222,20 +218,17 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5 ml-auto">
-                <!-- Карман (старт: 72 ₽) -->
                 <div class="bg-[#242424] border border-[#F4F1EA]/40 px-2 py-0.5 flex items-center gap-1 whitespace-nowrap">
                     <span class="text-[10px] font-bold text-gray-300 uppercase">КАРМАН:</span>
                     <span id="hud-cash" class="font-mono-zine text-xs font-bold text-[#E6C229]">72 ₽</span>
                 </div>
 
-                <!-- Переключатель фонового MP3-трека -->
                 <button id="audio-btn" type="button" onclick="musicPlayer.toggle()" class="px-2 py-0.5 bg-[#242424] text-[#F4F1EA] border border-[#F4F1EA] font-mono-zine text-[10px] font-bold uppercase whitespace-nowrap active:translate-y-0.5">
                     🔇 ТРЕК: ВЫКЛ
                 </button>
             </div>
         </div>
 
-        <!-- Нижняя строка HUD: шкала УГАР И СВОБОДА + кнопка сбивки -->
         <div class="flex flex-wrap items-center gap-1.5 w-full">
             <div class="flex-1 min-w-[190px] bg-[#242424] border border-[#F4F1EA]/30 px-2 py-1 flex items-center gap-1.5">
                 <span class="text-[10px] font-display font-bold text-[#F4F1EA] uppercase whitespace-nowrap">УГАР И СВОБОДА:</span>
@@ -251,17 +244,58 @@
         </div>
     </header>
 
-    <!-- ОСНОВНАЯ ОБЛАСТЬ ЭКРАНОВ (РАСТЯГИВАЕТСЯ ПО ВЫСОТЕ ОКНА) -->
-    <main id="stage-root" class="w-full flex-1 p-3 sm:p-4 flex flex-col justify-between relative z-10">
-        <!-- Динамический рендер -->
-    </main>
+    <!-- СТАТИЧЕСКИЙ СТАРТОВЫЙ ЭКРАН (ОТОБРАЖАЕТСЯ МГНОВЕННО БЕЗ ОЖИДАНИЯ JS) -->
+    <section id="screen-start" style="display: flex;" class="w-full flex-1 p-3 sm:p-4 flex-col justify-between gap-3 relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+            <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818]">
+                САМИЗДАТ • ПАНК-ЗИН №1
+            </span>
+            <span class="font-mono-zine text-[11px] font-bold text-[#181818] whitespace-nowrap">
+                КАССЕТА C-60
+            </span>
+        </div>
 
-    <!-- ЭКРАН-СООБЩЕНИЕ ПОСЛЕ ЭТАПА (БЕЗ АВТОПЕРЕХОДА И БЕЗ ТАЙМЕРА ЗАДЕРЖКИ) -->
-    <div id="stage-result-overlay" class="hidden fixed inset-0 bg-[#181818]/85 backdrop-blur-[2px] z-40 p-3 sm:p-4 flex flex-col justify-center items-center overflow-y-auto">
-        <!-- Заполняется функцией showStageOutcome() -->
-    </div>
+        <div class="zine-box-red p-3.5 sm:p-4 my-auto relative">
+            <div class="tape-strip -top-2 left-4 -rotate-3"></div>
+            <div class="tape-strip -top-2 right-4 rotate-3"></div>
 
-    <!-- Всплывающее уведомление -->
+            <div class="text-center w-full">
+                <div class="inline-block max-w-full px-2.5 py-1 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5 border-2 border-[#181818]">
+                    ГРУППА «АЛИМЕНТЫ» ПРЕДСТАВЛЯЕТ
+                </div>
+
+                <div class="title-cutout my-2">
+                    <h1 class="hero-word-fit font-display font-bold text-[#E6C229] uppercase">
+                        БЕЗРАБОТНЫЙ
+                    </h1>
+                    <div class="font-display font-bold text-base sm:text-xl text-[#F4F1EA] uppercase tracking-wider mt-1">
+                        ХРОНИКИ КАПИТАНА
+                    </div>
+                </div>
+
+                <div class="mt-3 border-y-2 border-dashed border-[#181818]/40 py-2.5 px-2 bg-[#F4F1EA]">
+                    <div class="font-mono-zine text-xs font-bold text-[#D92B2B]">
+                        Стартовый капитал: 72 ₽ • Угар: 50%
+                    </div>
+                    <p class="text-xs text-[#181818] mt-1.5 leading-relaxed">
+                        Пройди уличный панк-квест с развилками сюжета. Никаких таймеров — читай в своём темпе, делай выбор и забери личный Паспорт Гражданина!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <button id="btn-start-game" type="button" onclick="startNewRun()" class="punk-btn w-full py-3.5 sm:py-4 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-lg sm:text-xl uppercase tracking-wider">
+            НАЧАТЬ ИГРУ →
+        </button>
+    </section>
+
+    <!-- ОБЛАСТЬ ИГРОВЫХ ЭТАПОВ И ФИНАЛА (СКРЫТА ДО НАЖАТИЯ «НАЧАТЬ ИГРУ») -->
+    <main id="stage-root" style="display: none;" class="w-full flex-1 p-3 sm:p-4 flex-col justify-between relative z-10"></main>
+
+    <!-- МОДАЛЬНАЯ КАРТОЧКА ИТОГА РАУНДА (БЕЗ АВТОПЕРЕХОДА И БЕЗ ТАЙМЕРА) -->
+    <div id="stage-result-overlay" class="hidden fixed inset-0 bg-[#181818]/85 backdrop-blur-[2px] z-40 p-3 sm:p-4 flex flex-col justify-center items-center overflow-y-auto"></div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
     <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 max-w-[92vw] text-center bg-[#E6C229] text-[#181818] border-[3px] border-[#181818] font-display font-bold text-xs uppercase px-3.5 py-1.5 shadow-[4px_4px_0px_#D92B2B] opacity-0 pointer-events-none transition-opacity duration-200 z-50">
         Готово!
     </div>
@@ -272,145 +306,78 @@ const RELEASE_URL = 'https://band.link/KHm14';
 
 /**
  * ============================================================================
- * 1. УПРАВЛЕНИЕ ФОНОВЫМ MP3-ПЛЕЕРОМ (music.mp3)
- * ============================================================================
- */
-class BackgroundMusicController {
-    constructor() {
-        this.audio = document.getElementById('bg-music');
-        this.normalVolume = 0.65;
-        this.duckedVolume = 0.25;
-        this.isPlaying = false;
-
-        if (this.audio) {
-            this.audio.volume = this.normalVolume;
-            this.audio.addEventListener('play', () => {
-                this.isPlaying = true;
-                this.updateButtonUI();
-            });
-            this.audio.addEventListener('pause', () => {
-                this.isPlaying = false;
-                this.updateButtonUI();
-            });
-            this.audio.addEventListener('error', () => {
-                this.isPlaying = false;
-                this.updateButtonUI();
-            });
-        }
-    }
-
-    play() {
-        if (!this.audio) return;
-        const playPromise = this.audio.play();
-        if (playPromise !== undefined) {
-            playPromise
-                .then(() => {
-                    this.isPlaying = true;
-                    this.updateButtonUI();
-                })
-                .catch(() => {
-                    this.isPlaying = false;
-                    this.updateButtonUI();
-                });
-        }
-    }
-
-    pause() {
-        if (!this.audio) return;
-        this.audio.pause();
-        this.isPlaying = false;
-        this.updateButtonUI();
-    }
-
-    toggle() {
-        sfxEngine.ensureContext();
-        if (this.isPlaying) {
-            this.pause();
-        } else {
-            this.play();
-        }
-    }
-
-    setDucked(ducked) {
-        if (!this.audio) return;
-        this.audio.volume = ducked ? this.duckedVolume : this.normalVolume;
-    }
-
-    updateButtonUI() {
-        const btn = document.getElementById('audio-btn');
-        if (!btn) return;
-        if (this.isPlaying) {
-            btn.textContent = '🔊 ТРЕК: ВКЛ';
-            btn.classList.remove('bg-[#242424]', 'text-[#F4F1EA]');
-            btn.classList.add('bg-[#E6C229]', 'text-[#181818]');
-        } else {
-            btn.textContent = '🔇 ТРЕК: ВЫКЛ';
-            btn.classList.remove('bg-[#E6C229]', 'text-[#181818]');
-            btn.classList.add('bg-[#242424]', 'text-[#F4F1EA]');
-        }
-    }
-}
-
-/**
- * ============================================================================
- * 2. WEB AUDIO API: ЗВУКОВЫЕ ЭФФЕКТЫ, СБИВКА И АККОРДЫ ГРИФА В ЭТАПЕ 4
+ * 1. WEB AUDIO API: ЗВУКОВЫЕ ЭФФЕКТЫ, СБИВКА И АККОРДЫ ГРИФА В ЭТАПЕ 4
  * ============================================================================
  */
 class PunkSFXEngine {
     constructor() {
         this.ctx = null;
-        this.curve = this.makeDistortionCurve(175);
+        this.curve = null;
     }
 
     ensureContext() {
-        if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            this.ctx = new AudioCtx();
-        }
-        if (this.ctx.state === 'suspended') {
-            this.ctx.resume();
+        try {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                this.ctx = new AudioCtx();
+            }
+            if (!this.curve) {
+                this.curve = this.makeDistortionCurve(175);
+            }
+            if (this.ctx.state === 'suspended') {
+                this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+        } catch (err) {
+            return null;
         }
     }
 
     makeDistortionCurve(amount) {
-        const n = 44100;
-        const curve = new Float32Array(n);
-        const deg = Math.PI / 180;
-        for (let i = 0; i < n; ++i) {
-            const x = (i * 2) / n - 1;
-            curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+        try {
+            const n = 44100;
+            const curve = new Float32Array(n);
+            const deg = Math.PI / 180;
+            for (let i = 0; i < n; ++i) {
+                const x = (i * 2) / n - 1;
+                curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+            }
+            return curve;
+        } catch (err) {
+            return null;
         }
-        return curve;
     }
 
     playGuitarChord(rootFreq, duration = 0.55, volume = 0.11) {
         try {
-            this.ensureContext();
-            const now = this.ctx.currentTime;
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
 
-            const bass = this.ctx.createOscillator();
-            const bassGain = this.ctx.createGain();
+            const bass = ctx.createOscillator();
+            const bassGain = ctx.createGain();
             bass.type = 'sawtooth';
             bass.frequency.setValueAtTime(rootFreq / 2, now);
-            const lp = this.ctx.createBiquadFilter();
+            const lp = ctx.createBiquadFilter();
             lp.type = 'lowpass';
             lp.frequency.value = 420;
             bassGain.gain.setValueAtTime(volume * 1.7, now);
             bassGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
             bass.connect(lp);
             lp.connect(bassGain);
-            bassGain.connect(this.ctx.destination);
+            bassGain.connect(ctx.destination);
             bass.start(now);
             bass.stop(now + duration + 0.02);
 
             [1, 1.498, 2].forEach(mult => {
-                const osc = this.ctx.createOscillator();
-                const shaper = this.ctx.createWaveShaper();
-                shaper.curve = this.curve;
-                const filter = this.ctx.createBiquadFilter();
+                const osc = ctx.createOscillator();
+                const shaper = ctx.createWaveShaper();
+                if (this.curve) shaper.curve = this.curve;
+                const filter = ctx.createBiquadFilter();
                 filter.type = 'lowpass';
                 filter.frequency.value = 2450;
-                const gain = this.ctx.createGain();
+                const gain = ctx.createGain();
 
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(rootFreq * mult, now);
@@ -420,59 +387,61 @@ class PunkSFXEngine {
                 osc.connect(shaper);
                 shaper.connect(filter);
                 filter.connect(gain);
-                gain.connect(this.ctx.destination);
+                gain.connect(ctx.destination);
 
                 osc.start(now);
                 osc.stop(now + duration + 0.02);
             });
-        } catch (e) {}
+        } catch (err) {}
     }
 
     playDrumFill() {
         try {
-            this.ensureContext();
-            const now = this.ctx.currentTime;
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
             [225, 190, 155, 115].forEach((freq, i) => {
                 const t = now + i * 0.075;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(freq, t);
                 osc.frequency.exponentialRampToValueAtTime(freq * 0.48, t + 0.07);
                 gain.gain.setValueAtTime(0.28, t);
                 gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
                 osc.connect(gain);
-                gain.connect(this.ctx.destination);
+                gain.connect(ctx.destination);
                 osc.start(t);
                 osc.stop(t + 0.08);
             });
 
             const crashStart = now + 0.31;
-            const len = this.ctx.sampleRate * 0.36;
-            const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const len = Math.floor(ctx.sampleRate * 0.36);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
             const ch = buf.getChannelData(0);
             for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-            const noise = this.ctx.createBufferSource();
+            const noise = ctx.createBufferSource();
             noise.buffer = buf;
-            const hp = this.ctx.createBiquadFilter();
+            const hp = ctx.createBiquadFilter();
             hp.type = 'highpass';
             hp.frequency.value = 3000;
-            const g = this.ctx.createGain();
+            const g = ctx.createGain();
             g.gain.setValueAtTime(0.18, crashStart);
             g.gain.exponentialRampToValueAtTime(0.001, crashStart + 0.35);
             noise.connect(hp);
             hp.connect(g);
-            g.connect(this.ctx.destination);
+            g.connect(ctx.destination);
             noise.start(crashStart);
-        } catch (e) {}
+        } catch (err) {}
     }
 
     playSFX(type) {
         try {
-            this.ensureContext();
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
 
             if (type === 'tap') {
                 osc.type = 'square';
@@ -501,27 +470,166 @@ class PunkSFXEngine {
             }
 
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            gain.connect(ctx.destination);
             osc.start(now);
             osc.stop(now + 0.6);
-        } catch (e) {}
+        } catch (err) {}
     }
 }
 
-const musicPlayer = new BackgroundMusicController();
+/**
+ * ============================================================================
+ * 2. БЕСШОВНЫЙ WEB AUDIO API ЛУПЕР ДЛЯ ФОНОВОГО ТРЕКА (music.ogg)
+ * ============================================================================
+ */
+class SeamlessOggLoopController {
+    constructor(url = 'music.ogg') {
+        this.url = url;
+        this.buffer = null;
+        this.source = null;
+        this.gainNode = null;
+        this.normalVolume = 0.65;
+        this.duckedVolume = 0.22;
+        this.isDucked = false;
+        this.isPlaying = false;
+        this.isLoading = false;
+        this.wantsToPlay = false;
+    }
+
+    ensureNodes() {
+        try {
+            const ctx = sfxEngine.ensureContext();
+            if (!ctx) return null;
+            if (!this.gainNode) {
+                this.gainNode = ctx.createGain();
+                this.gainNode.gain.setValueAtTime(
+                    this.isDucked ? this.duckedVolume : this.normalVolume,
+                    ctx.currentTime
+                );
+                this.gainNode.connect(ctx.destination);
+            }
+            return ctx;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    async loadBuffer(ctx) {
+        if (this.buffer) return this.buffer;
+        if (this.isLoading || !ctx) return null;
+
+        this.isLoading = true;
+        try {
+            const response = await fetch(this.url);
+            if (!response.ok) throw new Error('Audio file missing');
+            const arrayBuffer = await response.arrayBuffer();
+            this.buffer = await ctx.decodeAudioData(arrayBuffer);
+            return this.buffer;
+        } catch (err) {
+            this.wantsToPlay = false;
+            this.isPlaying = false;
+            this.updateButtonUI();
+            return null;
+        } finally {
+            this.isLoading = false;
+        }
+    }
+
+    async play() {
+        try {
+            this.wantsToPlay = true;
+            const ctx = this.ensureNodes();
+            if (!ctx) return;
+            if (ctx.state === 'suspended') {
+                await ctx.resume().catch(() => {});
+            }
+
+            const buf = await this.loadBuffer(ctx);
+            if (!buf || !this.wantsToPlay || this.isPlaying) return;
+
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true; // Бесшовное аппаратное зацикливание на уровне сэмплов
+            src.connect(this.gainNode);
+            src.start(0);
+
+            this.source = src;
+            this.isPlaying = true;
+            this.updateButtonUI();
+        } catch (err) {
+            this.wantsToPlay = false;
+            this.isPlaying = false;
+            this.updateButtonUI();
+        }
+    }
+
+    pause() {
+        try {
+            this.wantsToPlay = false;
+            if (this.source) {
+                try { this.source.stop(0); } catch (e) {}
+                try { this.source.disconnect(); } catch (e) {}
+                this.source = null;
+            }
+            this.isPlaying = false;
+            this.updateButtonUI();
+        } catch (err) {}
+    }
+
+    toggle() {
+        try {
+            sfxEngine.ensureContext();
+            if (this.isPlaying || this.wantsToPlay) {
+                this.pause();
+            } else {
+                this.play();
+            }
+        } catch (err) {}
+    }
+
+    setDucked(ducked) {
+        try {
+            this.isDucked = Boolean(ducked);
+            if (!this.gainNode || !sfxEngine.ctx) return;
+
+            const targetGain = this.isDucked ? this.duckedVolume : this.normalVolume;
+            const now = sfxEngine.ctx.currentTime;
+            this.gainNode.gain.cancelScheduledValues(now);
+            this.gainNode.gain.setTargetAtTime(targetGain, now, 0.08);
+        } catch (err) {}
+    }
+
+    updateButtonUI() {
+        try {
+            const btn = document.getElementById('audio-btn');
+            if (!btn) return;
+            if (this.isPlaying) {
+                btn.textContent = '🔊 ТРЕК: ВКЛ';
+                btn.classList.remove('bg-[#242424]', 'text-[#F4F1EA]');
+                btn.classList.add('bg-[#E6C229]', 'text-[#181818]');
+            } else {
+                btn.textContent = '🔇 ТРЕК: ВЫКЛ';
+                btn.classList.remove('bg-[#E6C229]', 'text-[#181818]');
+                btn.classList.add('bg-[#242424]', 'text-[#F4F1EA]');
+            }
+        } catch (err) {}
+    }
+}
+
 const sfxEngine = new PunkSFXEngine();
+const musicPlayer = new SeamlessOggLoopController('music.ogg');
 
 /**
  * ============================================================================
- * 3. ИГРОВОЕ СОСТОЯНИЕ И НАВИГАЦИЯ С ДВУМЯ РАЗВИЛКАМИ
+ * 3. СОСТОЯНИЕ КВЕСТА, УТИЛИТЫ И HUD
  * ============================================================================
  */
 const gameState = {
-    stage: 'start',          // start, stage1, branch1, stage2, stage3, branch2, stage4, finale
-    endingType: 'captain',   // 'captain' | 'whiner' | 'office'
-    cash: 72,                // Стартовый капитал ровно 72 ₽
-    ugar: 50,                // УГАР И СВОБОДА (старт 50%)
-    captainRank: 1,          // КАПИТАН (старт УР. 1)
+    stage: 'start',
+    endingType: 'captain', // 'captain' | 'whiner' | 'office'
+    cash: 72,
+    ugar: 50,
+    captainRank: 1,
     badges: [],
     escapedOffice: false,
     recoveredFromWhine: false,
@@ -537,37 +645,37 @@ function clearAllIntervals() {
 
 function triggerShake() {
     const shell = document.getElementById('app-shell');
+    if (!shell) return;
     shell.classList.remove('shake-fx');
     void shell.offsetWidth;
     shell.classList.add('shake-fx');
 }
 
 function showToast(msg) {
-    const t = document.getElementById('toast-box');
-    t.textContent = msg;
-    t.classList.remove('opacity-0');
-    t.classList.add('opacity-100');
-    setTimeout(() => {
-        t.classList.remove('opacity-100');
-        t.classList.add('opacity-0');
-    }, 2400);
+    const toast = document.getElementById('toast-box');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.add('opacity-0'), 2400);
 }
 
 function updateHUD() {
     gameState.ugar = Math.max(0, Math.min(100, gameState.ugar));
-    gameState.captainRank = Math.max(1, Math.min(5, gameState.captainRank));
+    gameState.cash = Math.max(0, gameState.cash);
 
     const cashEl = document.getElementById('hud-cash');
     const ugarFill = document.getElementById('hud-ugar-fill');
     const ugarNum = document.getElementById('hud-ugar-num');
     const rankEl = document.getElementById('hud-rank');
 
-    cashEl.textContent = `${gameState.cash} ₽`;
-    cashEl.className = `font-mono-zine text-xs font-bold ${gameState.cash <= 30 ? 'text-[#D92B2B]' : 'text-[#E6C229]'}`;
-
-    ugarFill.style.width = `${gameState.ugar}%`;
-    ugarNum.textContent = `${gameState.ugar}%`;
-    rankEl.textContent = `⚓ КАПИТАН: УР. ${gameState.captainRank}`;
+    if (cashEl) {
+        cashEl.textContent = `${gameState.cash} ₽`;
+        cashEl.className = `font-mono-zine text-xs font-bold ${gameState.cash <= 30 ? 'text-[#D92B2B]' : 'text-[#E6C229]'}`;
+    }
+    if (ugarFill) ugarFill.style.width = `${gameState.ugar}%`;
+    if (ugarNum) ugarNum.textContent = `${gameState.ugar}%`;
+    if (rankEl) rankEl.textContent = `⚓ КАПИТАН: УР. ${gameState.captainRank}`;
 }
 
 function hideStageOutcome() {
@@ -613,6 +721,7 @@ function showStageOutcome({
     updateHUD();
 
     const overlay = document.getElementById('stage-result-overlay');
+    if (!overlay) return;
     overlay.classList.remove('hidden');
 
     overlay.innerHTML = `
@@ -668,12 +777,19 @@ function startNewRun() {
     gameState.escapedOffice = false;
     gameState.recoveredFromWhine = false;
 
-    sfxEngine.ensureContext();
-    musicPlayer.setDucked(false);
-    musicPlayer.play();
-    sfxEngine.playDrumFill();
-    triggerShake();
+    const startSection = document.getElementById('screen-start');
+    const stageRoot = document.getElementById('stage-root');
+    if (startSection) startSection.style.display = 'none';
+    if (stageRoot) stageRoot.style.display = 'flex';
 
+    try {
+        sfxEngine.ensureContext();
+        musicPlayer.setDucked(false);
+        musicPlayer.play();
+        sfxEngine.playDrumFill();
+    } catch (err) {}
+
+    triggerShake();
     updateHUD();
     renderStage();
 }
@@ -687,13 +803,23 @@ function renderStage() {
     clearAllIntervals();
     musicPlayer.setDucked(gameState.stage === 'stage4');
 
+    const startSection = document.getElementById('screen-start');
     const root = document.getElementById('stage-root');
     window.scrollTo(0, 0);
 
+    if (gameState.stage === 'start') {
+        if (startSection) startSection.style.display = 'flex';
+        if (root) {
+            root.style.display = 'none';
+            root.innerHTML = '';
+        }
+        return;
+    }
+
+    if (startSection) startSection.style.display = 'none';
+    if (root) root.style.display = 'flex';
+
     switch (gameState.stage) {
-        case 'start':
-            root.innerHTML = renderStartScreen();
-            break;
         case 'stage1':
             root.innerHTML = renderStage1();
             initStage1();
@@ -723,56 +849,6 @@ function renderStage() {
             setTimeout(renderPassportCanvas, 50);
             break;
     }
-}
-
-// --- ЭКРАН 0: ПОЛНОСТЬЮ АДАПТИВНЫЙ СТАРТОВЫЙ ЭКРАН САМИЗДАТА ---
-function renderStartScreen() {
-    return `
-    <div class="w-full flex-1 flex flex-col justify-between gap-3 py-1 stage-enter">
-        <div class="flex flex-wrap items-center justify-between gap-2 w-full">
-            <span class="px-2 py-0.5 bg-[#E6C229] text-[#181818] font-display font-bold text-xs uppercase border-2 border-[#181818]">
-                САМИЗДАТ • ПАНК-ЗИН №1
-            </span>
-            <span class="font-mono-zine text-[11px] font-bold text-[#181818] whitespace-nowrap">
-                КАССЕТА C-60
-            </span>
-        </div>
-
-        <div class="zine-box-red p-3.5 sm:p-4 my-auto relative">
-            <div class="tape-strip -top-2 left-4 -rotate-3"></div>
-            <div class="tape-strip -top-2 right-4 rotate-3"></div>
-
-            <div class="text-center w-full">
-                <div class="inline-block max-w-full px-2.5 py-1 bg-[#D92B2B] text-[#F4F1EA] font-display font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5 border-2 border-[#181818]">
-                    ГРУППА «АЛИМЕНТЫ» ПРЕДСТАВЛЯЕТ
-                </div>
-
-                <!-- Адаптивная плашка заголовка: слово БЕЗРАБОТНЫЙ помещается целиком на любой ширине экрана -->
-                <div class="title-cutout my-2">
-                    <h1 class="hero-word-fit font-display font-bold text-[#E6C229] uppercase">
-                        БЕЗРАБОТНЫЙ
-                    </h1>
-                    <div class="font-display font-bold text-base sm:text-xl text-[#F4F1EA] uppercase tracking-wider mt-1">
-                        ХРОНИКИ КАПИТАНА
-                    </div>
-                </div>
-
-                <div class="mt-3 border-y-2 border-dashed border-[#181818]/40 py-2.5 px-2 bg-[#F4F1EA]">
-                    <div class="font-mono-zine text-xs font-bold text-[#D92B2B]">
-                        Стартовый капитал: 72 ₽ • Угар: 50%
-                    </div>
-                    <p class="text-xs text-[#181818] mt-1.5 leading-relaxed">
-                        Пройди уличный панк-квест с развилками сюжета. Никаких таймеров — читай в своём темпе, делай выбор и забери личный Паспорт Гражданина!
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <button type="button" onclick="startNewRun()" class="punk-btn w-full py-3.5 sm:py-4 px-3 bg-[#D92B2B] hover:bg-[#c22323] text-[#F4F1EA] font-display font-bold text-lg sm:text-xl uppercase tracking-wider">
-            НАЧАТЬ ИГРУ →
-        </button>
-    </div>
-    `;
 }
 
 // --- ЭТАП 1: УТРО БЕЗ БУДИЛЬНИКА ---
@@ -1184,9 +1260,7 @@ function renderStage3() {
                 <span class="bg-[#181818] text-[#E6C229] px-2 py-0.5 font-mono-zine"><span id="s3-count">0</span> / 4</span>
             </div>
 
-            <div id="bubble-arena" class="w-full flex-1 grid grid-cols-2 gap-2 content-center py-1">
-                <!-- Генерируется динамически -->
-            </div>
+            <div id="bubble-arena" class="w-full flex-1 grid grid-cols-2 gap-2 content-center py-1"></div>
 
             <div class="text-[10px] font-mono-zine text-center text-[#D92B2B] font-bold mt-1.5">
                 ⚠️ Тёмные карточки про офис или займ уведут в Офисный капкан!
@@ -1583,7 +1657,6 @@ function renderFinale() {
             </p>
         </div>
 
-        <!-- Адаптивный PNG Паспорт Гражданина -->
         <div class="zine-box-red p-1.5 bg-[#181818]">
             <canvas id="passport-canvas" width="600" height="350" class="w-full max-w-full h-auto border-2 border-[#F4F1EA] block bg-[#F4F1EA]"></canvas>
         </div>
@@ -1725,10 +1798,11 @@ function downloadPassportPNG() {
     }
 }
 
-window.onload = function() {
-    updateHUD();
-    renderStage();
-};
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        updateHUD();
+    } catch (err) {}
+});
 </script>
 </body>
 </html>
